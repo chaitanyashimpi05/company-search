@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company search</title>
+    <meta name="description" content="Find a company by name, old name or company number, even if the spelling is wrong.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header class="band">
+      <div class="inner">
+        <h1>Company search</h1>
+        <form id="form" role="search">
+          <div class="field search">
+            <label for="query">Company name, old name or number</label>
+            <div class="box">
+              <input id="query" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus aria-describedby="examples">
+              <button id="clear-search" type="button" hidden>Clear</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <select id="state"><option value="">All states</option></select>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status"><option value="">All statuses</option></select>
+          </div>
+        </form>
+        <p id="examples" class="examples">
+          Spelling does not have to be exact. Try
+          <button type="button" data-example="Vasundhara Healthcare">Vasundhara Healthcare</button>
+          <button type="button" data-example="Harborly Infra">Harborly Infra</button>
+          <button type="button" data-example="100137">100137</button>
+        </p>
+      </div>
+    </header>
+
+    <main class="inner">
+      <div class="summary">
+        <p id="summary" role="status">Loading the company list…</p>
+        <button id="clear-filters" type="button" hidden>Clear filters</button>
+        <a href="data/companies.csv" download="companies.csv">Download full list (CSV)</a>
+      </div>
+
+      <div class="frame">
+        <table id="table" role="table" aria-label="Companies" hidden>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Company</th>
+              <th role="columnheader" scope="col">State</th>
+              <th role="columnheader" scope="col">Started</th>
+              <th role="columnheader" scope="col">Status</th>
+              <th role="columnheader" scope="col">Company number</th>
+            </tr>
+          </thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+        <section id="message" class="message" hidden>
+          <h2 id="message-title"></h2>
+          <ul id="message-tips"></ul>
+          <button id="message-button" type="button"></button>
+        </section>
+      </div>
+      <button id="more" class="more" type="button" hidden></button>
+
+      <section class="meanings" aria-labelledby="meanings-title">
+        <h2 id="meanings-title">What the statuses mean</h2>
+        <dl>
+          <div><dt>Active</dt><dd>On the register and not being closed.</dd></div>
+          <div><dt>Strike Off</dt><dd>Removed from the register.</dd></div>
+          <div><dt>Under Liquidation</dt><dd>Being closed. Its assets are sold to pay its debts.</dd></div>
+          <div><dt>Amalgamated</dt><dd>Merged into another company.</dd></div>
+        </dl>
+      </section>
+      <noscript><p>Search needs JavaScript. You can still download the full list above.</p></noscript>
+    </main>
+  </body>
+</html>
